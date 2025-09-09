@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadoras Sustentáveis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>Calculadoras Sustentáveis</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#calculadoras">Calculadoras</a></li>
+                    <li><a href="#quizzes">Quizzes</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#forum">Fórum</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Calcule seu impacto ambiental</h2>
+            <p>Use nossas calculadoras e quizzes interativos para entender e reduzir sua pegada ecológica em diferentes aspectos do seu dia a dia.</p>
+        </div>
+    </section>
+
+    <section id="calculadoras" class="calculadoras">
+        <div class="container">
+            <h2>Nossas Calculadoras</h2>
+            <p>Selecione uma das calculadoras abaixo para começar:</p>
+            
+            <div class="calculadoras-grid">
+                <div class="calculadora-card">
+                    <div class="calculadora-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Transporte Sustentável</h3>
+                    <p>Calcule suas emissões de CO2 com diferentes meios de transporte e veja alternativas mais sustentáveis.</p>
+                    <button class="btn" onclick="openModal('transporte')">Abrir Calculadora</button>
+                </div>
+                
+                <div class="calculadora-card">
+                    <div class="calculadora-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>Consumo de Energia</h3>
+                    <p>Descubra quanto energia você consome e como pode reduzir seu consumo com medidas simples.</p>
+                    <button class="btn" onclick="openModal('energia')">Abrir Calculadora</button>
+                </div>
+                
+                <div class="calculadora-card">
+                    <div class="calculadora-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Uso de Água</h3>
+                    <p>Calcule seu consumo de água e descubra como economizar este recurso precioso.</p>
+                    <button class="btn" onclick="openModal('agua')">Abrir Calculadora</button>
+                </div>
+                
+                <div class="calculadora-card">
+                    <div class="calculadora-icon">
+                        <i class="fas fa-trash"></i>
+                    </div>
+                    <h3>Resíduos Sólidos</h3>
+                    <p>Veja quanto lixo você produz e aprenda a reduzir, reutilizar e reciclar de forma eficiente.</p>
+                    <button class="btn" onclick="openModal('residuos')">Abrir Calculadora</button>
+                </div>
+                
+                <div class="calculadora-card">
+                    <div class="calculadora-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Alimentação Consciente</h3>
+                    <p>Calcule o impacto ambiental da sua alimentação e descubra opções mais sustentáveis.</p>
+                    <button class="btn" onclick="openModal('alimentacao')">Abrir Calculadora</button>
+                </div>
+                
+                <div class="calculadora-card">
+                    <div class="calculadora-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h3>Consumo Consciente</h3>
+                    <p>Analise seus hábitos de consumo e veja como fazer escolhas mais sustentáveis.</p>
+                    <button class="btn" onclick="openModal('consumo')">Abrir Calculadora</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal-transporte" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('transporte')">&times;</span>
+            <h2>Calculadora de Transporte Sustentável</h2>
+            <p>Informe seus hábitos de transporte para calcular suas emissões de CO2.</p>
+            <form id="form-transporte">
+                <div class="form-group">
+                    <label for="carro">Quilômetros percorridos de carro por semana:</label>
+                    <input type="number" id="carro" min="0" placeholder="km">
+                </div>
+                <div class="form-group">
+                    <label for="onibus">Quilômetros percorridos de ônibus por semana:</label>
+                    <input type="number" id="onibus" min="0" placeholder="km">
+                </div>
+                <div class="form-group">
+                    <label for="metro">Quilômetros percorridos de metrô/trem por semana:</label>
+                    <input type="number" id="metro" min="0" placeholder="km">
+                </div>
+                <div class="form-group">
+                    <label for="bicicleta">Quilômetros percorridos de bicicleta por semana:</label>
+                    <input type="number" id="bicicleta" min="0" placeholder="km">
+                </div>
+                <div class="form-group">
+                    <label for="caminhada">Quilômetros percorridos a pé por semana:</label>
+                    <input type="number" id="caminhada" min="0" placeholder="km">
+                </div>
+                <button type="button" class="btn" onclick="calcularTransporte()">Calcular Emissões</button>
+                <button type="button" class="btn btn-secondary" onclick="limparForm('transporte')">Limpar</button>
+            </form>
+            <div id="resultado-transporte" class="resultado" style="display: none;">
+                <h3>Resultado</h3>
+                <p id="emissao-total"></p>
+                <p id="comparacao-transporte"></p>
+                <p><strong>Dicas para reduzir:</strong></p>
+                <ul id="dicas-transporte"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-energia" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('energia')">&times;</span>
+            <h2>Calculadora de Consumo de Energia</h2>
+            <p>Informe seu consumo de energia para calcular seu impacto ambiental.</p>
+            <form id="form-energia">
+                <div class="form-group">
+                    <label for="eletricidade">Consumo mensal de energia elétrica (kWh):</label>
+                    <input type="number" id="eletricidade" min="0" placeholder="kWh">
+                </div>
+                <div class="form-group">
+                    <label for="gas">Consumo mensal de gás (botijões):</label>
+                    <input type="number" id="gas" min="0" placeholder="Nº de botijões">
+                </div>
+                <div class="form-group">
+                    <label for="lampadas">Número de lâmpadas na residência:</label>
+                    <input type="number" id="lampadas" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="lampadas-led">Quantas são lâmpadas LED:</label>
+                    <input type="number" id="lampadas-led" min="0">
+                </div>
+                <button type="button" class="btn" onclick="calcularEnergia()">Calcular Consumo</button>
+                <button type="button" class="btn btn-secondary" onclick="limparForm('energia')">Limpar</button>
+            </form>
+            <div id="resultado-energia" class="resultado" style="display: none;">
+                <h3>Resultado</h3>
+                <p id="consumo-energia"></p>
+                <p id="comparacao-energia"></p>
+                <p><strong>Dicas para economizar:</strong></p>
+                <ul id="dicas-energia"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-agua" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('agua')">&times;</span>
+            <h2>Calculadora de Consumo de Água</h2>
+            <p>Informe seus hábitos de consumo de água para calcular seu uso mensal.</p>
+            <form id="form-agua">
+                <div class="form-group">
+                    <label for="banho">Tempo médio do banho (minutos):</label>
+                    <input type="number" id="banho" min="0" placeholder="Minutos">
+                </div>
+                <div class="form-group">
+                    <label for="banhos">Banhos por dia:</label>
+                    <input type="number" id="banhos" min="0" max="10" value="1">
+                </div>
+                <div class="form-group">
+                    <label for="lavatorio">Minutos com torneira aberta no lavatório por dia:</label>
+                    <input type="number" id="lavatorio" min="0" placeholder="Minutos">
+                </div>
+                <div class="form-group">
+                    <label for="maquina">Ciclos de máquina de lavar por semana:</label>
+                    <input type="number" id="maquina" min="0" placeholder="Ciclos por semana">
+                </div>
+                <div class="form-group">
+                    <label for="louca">Ciclos de lava-louças por semana (se tiver):</label>
+                    <input type="number" id="louca" min="0" placeholder="Ciclos por semana">
+                </div>
+                <button type="button" class="btn" onclick="calcularAgua()">Calcular Consumo</button>
+                <button type="button" class="btn btn-secondary" onclick="limparForm('agua')">Limpar</button>
+            </form>
+            <div id="resultado-agua" class="resultado" style="display: none;">
+                <h3>Resultado</h3>
+                <p id="consumo-agua"></p>
+                <p id="comparacao-agua"></p>
+                <p><strong>Dicas para economizar:</strong></p>
+                <ul id="dicas-agua"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-residuos" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('residuos')">&times;</span>
+            <h2>Calculadora de Resíduos Sólidos</h2>
+            <p>Informe seus hábitos de resíduos para calcular sua produção de lixo.</p>
+            <form id="form-residuos">
+                <div class="form-group">
+                    <label for="lixo_seco">Sacos de lixo seco (reciclável) por semana:</label>
+                    <input type="number" id="lixo_seco" min="0" placeholder="Número de sacos">
+                </div>
+                <div class="form-group">
+                    <label for="lixo_organico">Sacos de lixo orgânico por semana:</label>
+                    <input type="number" id="lixo_organico" min="0" placeholder="Número de sacos">
+                </div>
+                <button type="button" class="btn" onclick="calcularResiduos()">Calcular Resíduos</button>
+                <button type="button" class="btn btn-secondary" onclick="limparForm('residuos')">Limpar</button>
+            </form>
+            <div id="resultado-residuos" class="resultado" style="display: none;">
+                <h3>Resultado</h3>
+                <p id="producao-lixo"></p>
+                <p id="comparacao-residuos"></p>
+                <p><strong>Dicas para reduzir:</strong></p>
+                <ul id="dicas-residuos"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-alimentacao" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('alimentacao')">&times;</span>
+            <h2>Calculadora de Alimentação Consciente</h2>
+            <p>Calcule o impacto ambiental da sua alimentação.</p>
+            <form id="form-alimentacao">
+                <div class="form-group">
+                    <label for="carne_vermelha">Refeições com carne vermelha por semana:</label>
+                    <input type="number" id="carne_vermelha" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="carne_branca">Refeições com carne branca (frango/peixe) por semana:</label>
+                    <input type="number" id="carne_branca" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="vegetariano">Refeições vegetarianas por semana:</label>
+                    <input type="number" id="vegetariano" min="0">
+                </div>
+                <button type="button" class="btn" onclick="calcularAlimentacao()">Calcular Impacto</button>
+                <button type="button" class="btn btn-secondary" onclick="limparForm('alimentacao')">Limpar</button>
+            </form>
+            <div id="resultado-alimentacao" class="resultado" style="display: none;">
+                <h3>Resultado</h3>
+                <p id="impacto-alimentacao"></p>
+                <p id="comparacao-alimentacao"></p>
+                <p><strong>Dicas para uma dieta mais sustentável:</strong></p>
+                <ul id="dicas-alimentacao"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-consumo" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('consumo')">&times;</span>
+            <h2>Calculadora de Consumo Consciente</h2>
+            <p>Analise seus hábitos de compra para um consumo mais sustentável.</p>
+            <form id="form-consumo">
+                <div class="form-group">
+                    <label for="roupas_novas">Número de peças de roupa novas compradas por ano:</label>
+                    <input type="number" id="roupas_novas" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="produtos_descartaveis">Frequência de uso de produtos descartáveis:</label>
+                    <select id="produtos_descartaveis">
+                        <option value="raramente">Raramente</option>
+                        <option value="as_vezes">Às vezes</option>
+                        <option value="sempre">Sempre</option>
+                    </select>
+                </div>
+                <button type="button" class="btn" onclick="calcularConsumo()">Avaliar Consumo</button>
+                <button type="button" class="btn btn-secondary" onclick="limparForm('consumo')">Limpar</button>
+            </form>
+            <div id="resultado-consumo" class="resultado" style="display: none;">
+                <h3>Resultado</h3>
+                <p id="analise-consumo"></p>
+                <p><strong>Dicas para um consumo mais consciente:</strong></p>
+                <ul id="dicas-consumo"></ul>
+            </div>
+        </div>
+    </div>
+
+    <section id="quizzes" class="quizzes">
+        <div class="container">
+            <h2>Quizzes Interativos</h2>
+            <p>Teste seus conhecimentos e descubra seus hábitos sustentáveis!</p>
+            <div class="calculadoras-grid">
+                <div class="calculadora-card">
+                    <div class="calculadora-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Hábitos Sustentáveis</h3>
+                    <p>Responda a perguntas rápidas sobre seu dia a dia e veja quão sustentável você é.</p>
+                    <button class="btn" onclick="openModal('quiz-habitos')">Fazer Quiz</button>
+                </div>
+                <div class="calculadora-card">
+                    <div class="calculadora-icon">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                    <h3>Consumo Consciente</h3>
+                    <p>Avalie seus hábitos de compra e descubra como fazer escolhas mais ecológicas.</p>
+                    <button class="btn" onclick="openModal('quiz-consumo')">Fazer Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal-quiz-habitos" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('quiz-habitos')">&times;</span>
+            <h2>Quiz: Quão sustentável você é?</h2>
+            <form id="form-quiz-habitos">
+                <div class="form-group">
+                    <p>1. Qual transporte você mais usa no dia a dia?</p>
+                    <label><input type="radio" name="pergunta1" value="carro" required> Carro</label>
+                    <label><input type="radio" name="pergunta1" value="transporte_publico"> Transporte público</label>
+                    <label><input type="radio" name="pergunta1" value="bicicleta_pe"> Bicicleta ou a pé</label>
+                </div>
+                <div class="form-group">
+                    <p>2. Com que frequência você recicla o lixo?</p>
+                    <label><input type="radio" name="pergunta2" value="nunca" required> Nunca</label>
+                    <label><input type="radio" name="pergunta2" value="as_vezes"> Às vezes</label>
+                    <label><input type="radio" name="pergunta2" value="sempre"> Sempre</label>
+                </div>
+                <div class="form-group">
+                    <p>3. Você desliga a torneira ao escovar os dentes?</p>
+                    <label><input type="radio" name="pergunta3" value="nao" required> Não</label>
+                    <label><input type="radio" name="pergunta3" value="sim"> Sim</label>
+                </div>
+                <div class="form-group">
+                    <p>4. Sua casa usa lâmpadas de LED?</p>
+                    <label><input type="radio" name="pergunta4" value="nao" required> Não, a maioria é incandescente</label>
+                    <label><input type="radio" name="pergunta4" value="sim"> Sim, a maioria é de LED</label>
+                </div>
+                <button type="button" class="btn" onclick="avaliarQuiz('habitos')">Ver Resultado</button>
+                <button type="button" class="btn btn-secondary" onclick="limparQuiz('habitos')">Tentar Novamente</button>
+            </form>
+            <div id="resultado-quiz-habitos" class="resultado" style="display: none;">
+                <h3>Seu Resultado:</h3>
+                <p id="pontuacao-quiz-habitos"></p>
+                <p id="analise-quiz-habitos"></p>
+                <p><strong>Dicas para melhorar:</strong></p>
+                <ul id="dicas-quiz-habitos"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-quiz-consumo" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('quiz-consumo')">&times;</span>
+            <h2>Quiz: Consumo Consciente</h2>
+            <form id="form-quiz-consumo">
+                <div class="form-group">
+                    <p>1. Você prioriza a compra de produtos com embalagens recicláveis ou de menor impacto?</p>
+                    <label><input type="radio" name="pergunta1_consumo" value="raramente" required> Raramente</label>
+                    <label><input type="radio" name="pergunta1_consumo" value="as_vezes"> Às vezes</label>
+                    <label><input type="radio" name="pergunta1_consumo" value="sempre"> Sempre</label>
+                </div>
+                <div class="form-group">
+                    <p>2. Você costuma comprar roupas de segunda mão ou em brechós?</p>
+                    <label><input type="radio" name="pergunta2_consumo" value="nao" required> Não</label>
+                    <label><input type="radio" name="pergunta2_consumo" value="sim"> Sim</label>
+                </div>
+                <div class="form-group">
+                    <p>3. Você leva sua própria sacola retornável para as compras?</p>
+                    <label><input type="radio" name="pergunta3_consumo" value="nao" required> Não</label>
+                    <label><input type="radio" name="pergunta3_consumo" value="sim"> Sim</label>
+                </div>
+                <button type="button" class="btn" onclick="avaliarQuiz('consumo')">Ver Resultado</button>
+                <button type="button" class="btn btn-secondary" onclick="limparQuiz('consumo')">Tentar Novamente</button>
+            </form>
+            <div id="resultado-quiz-consumo" class="resultado" style="display: none;">
+                <h3>Seu Resultado:</h3>
+                <p id="pontuacao-quiz-consumo"></p>
+                <p id="analise-quiz-consumo"></p>
+                <p><strong>Dicas para melhorar:</strong></p>
+                <ul id="dicas-quiz-consumo"></ul>
+            </div>
+        </div>
+    </div>
+
+    <section id="depoimentos" class="depoimentos">
+        <div class="container">
+            <h2>O que as pessoas dizem</h2>
+            <div class="depoimentos-container" id="depoimentos-list">
+                <div class="depoimento-card">
+                    <p>"As calculadoras me ajudaram a ver o quanto eu estava gastando de água. Agora, tomo banhos mais curtos e notei uma grande diferença na conta!"</p>
+                    <p class="author">- Mariana S.</p>
+                </div>
+                <div class="depoimento-card">
+                    <p>"O quiz foi divertido e me fez pensar sobre meus hábitos. Vou começar a usar mais a bicicleta para ir ao trabalho."</p>
+                    <p class="author">- Paulo R.</p>
+                </div>
+            </div>
+            <div class="adicionar-depoimento">
+                <h3>Deixe seu Depoimento</h3>
+                <form id="form-depoimento">
+                    <div class="form-group">
+                        <label for="nome">Seu Nome:</label>
+                        <input type="text" id="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="depoimento-texto">Seu Depoimento:</label>
+                        <textarea id="depoimento-texto" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Enviar Depoimento</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="forum" class="forum">
+        <div class="container">
+            <h2>Fórum de Discussão</h2>
+            <div class="forum-intro">
+                <p>Aqui você pode compartilhar ideias, fazer perguntas e discutir sobre sustentabilidade com outros usuários.</p>
+                <p><strong>Aviso:</strong> Este fórum é uma demonstração estática. As respostas não são salvas. Para uma versão funcional, seria necessário um backend.</p>
+            </div>
+            <div class="forum-posts" id="forum-posts">
+                <div class="post">
+                    <h4>Como reduzir o consumo de água na cozinha?</h4>
+                    <p class="post-meta">Postado por: Ana Silva | 08 de Set, 2025</p>
+                    <p>Usei a calculadora de água e vi que gasto muito na cozinha. Alguém tem dicas práticas para economizar?</p>
+                    <div class="post-actions">
+                        <button class="btn btn-reply" onclick="toggleReplyBox(this)">Responder</button>
+                    </div>
+                    <div class="reply-box" style="display:none;">
+                        <textarea placeholder="Digite sua resposta..." rows="2"></textarea>
+                        <button class="btn btn-small">Enviar</button>
+                    </div>
+                </div>
+                <div class="post">
+                    <h4>Qual o impacto de uma alimentação vegana?</h4>
+                    <p class="post-meta">Postado por: João Souza | 07 de Set, 2025</p>
+                    <p>A calculadora de alimentação ainda não está pronta, mas gostaria de saber sobre a pegada de carbono de uma dieta vegana comparada a uma onívora.</p>
+                    <div class="post-actions">
+                        <button class="btn btn-reply" onclick="toggleReplyBox(this)">Responder</button>
+                    </div>
+                    <div class="reply-box" style="display:none;">
+                        <textarea placeholder="Digite sua resposta..." rows="2"></textarea>
+                        <button class="btn btn-small">Enviar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="adicionar-post">
+                <h3>Criar Novo Post</h3>
+                <form id="form-forum">
+                    <div class="form-group">
+                        <label for="forum-nome">Seu Nome:</label>
+                        <input type="text" id="forum-nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="forum-titulo">Título do Post:</label>
+                        <input type="text" id="forum-titulo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="forum-texto">Sua Mensagem:</label>
+                        <textarea id="forum-texto" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Publicar Post</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="sobre">
+        <div class="container">
+            <h2>Sobre o Projeto</h2>
+            <p>Esta plataforma faz parte de um projeto com foco em educação ambiental e sustentabilidade. Nossas calculadoras e quizzes ajudam você a entender melhor seu impacto ambiental e tomar decisões mais conscientes no dia a dia.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Ademar Oliveira &copy; Todos os direitos reservados 2025</p>
+        </div>
+    </footer>
+
+    <script src="java.js"></script>
+</body>
+</html>
